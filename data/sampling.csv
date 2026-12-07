@@ -1,0 +1,15 @@
+configuration,run,llama_cpp_build,max_tokens,temperature,top_p,top_k,min_p,presence_penalty,chat_template_kwargs,extra_server_flags
+"Gemma 4 26B-A4B, off, developer",7,b12992,1500,1.0,0.95,64,–,–,{},--reasoning-budget 0
+"Gemma 4 26B-A4B, off, greedy",4,b12992,1500,0.0,–,–,–,–,{},--reasoning-budget 0
+"Qwen3.8-27B, off, developer",5,b12992,1500,0.7,0.8,20,0.0,1.5,"{""enable_thinking"": false}","--reasoning-budget 0 --chat-template-kwargs {""enable_thinking"": false}"
+"Qwen3.8-27B, off, greedy",4,b12992,1500,0.0,–,–,–,–,{},--reasoning-budget 0
+"Nemotron 3.5 Bolt, off, developer",7,b12992,1500,1.0,0.95,–,–,–,"{""enable_thinking"": false}","--reasoning-budget 0 --chat-template-kwargs {""enable_thinking"": false}"
+"Nemotron 3.5 Bolt, off, greedy",4,b12992,1500,0.0,–,–,–,–,"{""enable_thinking"": false}","--reasoning-budget 0 --chat-template-kwargs {""enable_thinking"": false}"
+"MiniCPM5-15B, thinking on",5,b12992,4096,1.0,0.95,–,0.0,–,"{""enable_thinking"": true}","--min-p 0 --chat-template-kwargs {""enable_thinking"": true}"
+"MiniCPM5-15B, off",5,b12992,1500,0.7,0.8,20,0.0,1.5,"{""enable_thinking"": false}","--min-p 0 --reasoning-budget 0 --chat-template-kwargs {""enable_thinking"": false}"
+"Inkling 2 Mini, low",3,b12966,4096,1.0,1.0,0,0.0,–,"{""reasoning_effort"": ""low""}","--chat-template-kwargs {""reasoning_effort"": ""low""}"
+"Inkling 2 Mini, none",2,b12966,1500,1.0,1.0,0,0.0,–,"{""reasoning_effort"": ""none""}","--chat-template-kwargs {""reasoning_effort"": ""none""}"
+"Qwen4-35B-A3B, low",5,b12992,4096,1.0,0.95,20,0.0,0.0,"{""enable_thinking"": true, ""reasoning_effort"": ""low""}","--chat-template-kwargs {""enable_thinking"": true, ""reasoning_effort"": ""low""}"
+"Qwen4-35B-A3B, off, greedy",7,b12992,1500,0.0,–,–,–,–,"{""enable_thinking"": false, ""reasoning_effort"": ""off""}","--reasoning-budget 0 --chat-template-kwargs {""enable_thinking"": false, ""reasoning_effort"": ""off""}"
+"Qwen4-35B-A3B, off, 16 experts",7,b12992,1500,0.7,0.8,20,0.0,1.5,"{""enable_thinking"": false, ""reasoning_effort"": ""off""}","--override-kv qwen4exp.expert_used_count=int:16 --reasoning-budget 0 --chat-template-kwargs {""enable_thinking"": false, ""reasoning_effort"": ""off""}"
+"Qwen4-35B-A3B, low, 16 experts",7,b12992,4096,1.0,0.95,20,0.0,0.0,"{""enable_thinking"": true, ""reasoning_effort"": ""low""}","--override-kv qwen4exp.expert_used_count=int:16 --chat-template-kwargs {""enable_thinking"": true, ""reasoning_effort"": ""low""}"

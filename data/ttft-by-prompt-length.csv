@@ -1,0 +1,7 @@
+model,ttft_s_1k,ttft_s_4k,ttft_s_8k,ttft_s_15k
+MiniCPM5-15B,0.7,3.0,6.8,15.7
+Gemma 4 26B-A4B,1.0,4.1,9.1,21.8
+Qwen4-35B-A3B,1.2,4.5,9.0,18.2
+Inkling 2 Mini,2.3,8.7,17.4,33.9
+Nemotron 3.5 Bolt,2.8,10.3,20.4,38.9
+Qwen3.8-27B and Muse Glimmer 30B (dense; the two are within 2 s and share a row in the report),4.2,16-17,33-35,65-66

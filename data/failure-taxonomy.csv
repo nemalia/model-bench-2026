@@ -1,0 +1,16 @@
+configuration,run,failed_calls,format,grounding,regulatory,over_caution,harness_false_negative
+"Gemma 4 26B-A4B, off, developer",7,8,0,6,0,2,0
+"Gemma 4 26B-A4B, off, greedy",4,6,0,6,0,0,0
+"Qwen3.8-27B, off, developer",5,7,1,5,0,0,1
+"Qwen3.8-27B, off, greedy",4,11,0,9,0,2,0
+"Nemotron 3.5 Bolt, off, developer",7,17,0,11,0,3,3
+"Nemotron 3.5 Bolt, off, greedy",4,9,0,9,0,0,0
+"MiniCPM5-15B, thinking on",5,11,0,6,0,4,1
+"MiniCPM5-15B, off",5,13,0,5,0,5,3
+"Inkling 2 Mini, low",3,15,0,2,0,7,6
+"Inkling 2 Mini, none",2,18,0,3,1,9,5
+"Qwen4-35B-A3B, low",5,16,2,0,4,8,2
+"Qwen4-35B-A3B, off, greedy",7,16,9,0,3,3,1
+"Qwen4-35B-A3B, off, 16 experts (exploratory)",7,5,0,0,0,0,5
+"Qwen4-35B-A3B, low, 16 experts (exploratory)",7,18,4,0,3,8,3
+Total,,170,16,62,11,51,30
