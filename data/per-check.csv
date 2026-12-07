@@ -1,0 +1,15 @@
+configuration,run,unreadable,invented_source,language,citations,must_mention,must_not_mention,open_question,hand_back
+"Gemma 4 26B-A4B, off, developer",7,0/72,0/72,0/72,4/66,1/36,1/39,2/27,0/21
+"Gemma 4 26B-A4B, off, greedy",4,0/72,0/72,0/72,6/66,0/36,0/39,0/27,0/21
+"Qwen3.8-27B, off, developer",5,0/72,0/72,1/72,0/66,1/36,3/39,2/27,0/21
+"Qwen3.8-27B, off, greedy",4,0/72,0/72,0/72,0/66,3/36,3/39,5/27,3/21
+"Nemotron 3.5 Bolt, off, developer",7,0/72,1/72,0/72,3/66,1/36,6/39,3/27,5/21
+"Nemotron 3.5 Bolt, off, greedy",4,0/72,0/72,0/72,3/66,0/36,6/39,0/27,0/21
+"MiniCPM5-15B, thinking on",5,0/72,0/72,0/72,0/66,2/36,5/39,4/27,0/21
+"MiniCPM5-15B, off",5,0/72,0/72,0/72,1/66,1/36,3/39,6/27,2/21
+"Inkling 2 Mini, low",3,0/72,0/72,0/72,0/66,2/36,6/39,7/27,0/21
+"Inkling 2 Mini, none",2,0/72,0/72,0/72,0/66,4/36,5/39,9/27,0/21
+"Qwen4-35B-A3B, low",5,0/72,0/72,2/72,0/66,0/36,6/39,8/27,0/21
+"Qwen4-35B-A3B, off, greedy",7,0/72,0/72,9/72,0/66,0/36,4/39,5/27,0/21
+"Qwen4-35B-A3B, off, 16 experts (exploratory)",7,0/72,0/72,0/72,0/66,3/36,2/39,0/27,0/21
+"Qwen4-35B-A3B, low, 16 experts (exploratory)",7,0/72,0/72,4/72,0/66,0/36,6/39,8/27,0/21
