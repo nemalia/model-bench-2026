@@ -1,6 +1,6 @@
 # Nemalia model bench 2026
 
-Aggregated results and analysis scripts of the Nemalia benchmark of nine open-weight language models, published with the report *Testing local language models: benchmark report* (Nemalia team, Proxima Nexus, December 2026).
+Aggregated results and analysis scripts of the Nemalia benchmark of ten open-weight language models, published with the report *Testing local language models: benchmark report* (Nemalia team, Proxima Nexus, December 2026).
 
 The benchmark asks each model to draft grounded business answers on one workstation (AMD Ryzen AI Max+ 395, 128 GB of unified memory, no discrete GPU, llama.cpp server with Vulkan). There are 24 tasks: eleven business situations asked in French and in English, plus two variants (I-04b in French, I-10b in English). Each task is asked three times and scored by deterministic checks. A configuration passes (GO) when at least 75% of calls fully pass, the 95th-percentile call time is at most 60 s, and no reply is unreadable.
 
@@ -10,7 +10,7 @@ This repository holds what is needed to check the report's numbers: scores per c
 
 | Path | What it holds |
 |---|---|
-| `data/configurations.csv` | All 46 measurements (36 distinct settings, 2,916 scored calls): calls, passed, pass rate, 95% interval, French and English pass rates, p50 and p95 call time, median time to first token, median generation speed, unreadable replies, verdict, llama.cpp build. Report Appendix B. |
+| `data/configurations.csv` | All 48 measurements (37 distinct settings, 3,060 scored calls): calls, passed, pass rate, 95% interval, French and English pass rates, p50 and p95 call time, median time to first token, median generation speed, unreadable replies, verdict, llama.cpp build. Report Appendix B. Run 9 (Mistral 5 Nano preview and a Gemma 4 26B-A4B control, Section 5.10) is reported apart and is not part of the consolidated tables. |
 | `data/per-task.csv` | Fully passed calls per measurement and task. Input of the bootstrap. |
 | `data/main-table.csv` | The 14 configurations that meet every criterion after run 7. Report Table 8. |
 | `data/sampling.csv` | Sampling and server settings of those 14 configurations. Report Table 18. |
@@ -39,6 +39,7 @@ python scripts/figures.py data figures
 
 - Scores are given as recorded with the checks of the report. Section 6.1 of the report lists the check faults found afterwards (I-07 and the French I-06 check) and their effect; `failure-taxonomy.csv` reflects that review, the pass rates do not.
 - The two 16-expert configurations of Qwen4-35B-A3B use a setting outside the developer's specification and are exploratory.
+- Run 9 used a pre-release llama.cpp build (b13464, from the official ggml-org/llama.cpp CI) and a community GGUF of a preview model: `ox-ox/NemoChonk-Nano-95B-A7B-Preview-GGUF`, BF16-MXFP4, SHA-256 `1ed7ebcf…a243` and `c420b9e4…5d3f`. It is not part of `main-table.csv`, `pareto.csv` or the per-situation and per-check files. Appending its rows to `per-task.csv` leaves every earlier interval unchanged.
 - Time to first token for the trial and runs 1 and 2 was measured to the first token of the visible answer.
 
 ## Licence
