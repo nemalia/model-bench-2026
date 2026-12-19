@@ -15,6 +15,9 @@ order shown below. This script replays the three passes in that order, so every 
      over the 72 calls; the time values are not published, but the draws they used are replayed so the stream
      stays aligned. Then paired differences against Gemma 4 26B-A4B, thinking off, run 5.
   C. Run 7 table: for each run 7 measurement, an interval then a paired difference against the same reference.
+  D. Version 3.1 (run 10): paired differences of the GO set against its highest-scoring configuration,
+     Gemma 4 26B-A4B, thinking off, greedy, run 10. Run 10 intervals come from pass A (rows appended at the end
+     of per-task.csv, so earlier intervals are unchanged).
 """
 import csv, random, sys
 from collections import OrderedDict
@@ -29,6 +32,11 @@ PASS_C = [("run 7", "gemma4-26b-a4b-off-card-schema"), ("run 7", "nemotron3.5-bo
           ("run 7", "nemotron3.5-bolt-medium-schema"), ("run 7", "qwen4-35b-a3b-greedy-schema"),
           ("run 7", "qwen4-35b-a3b-off-16e-schema"), ("run 7", "qwen4-35b-a3b-low-16e-schema"),
           ("run 7b", "muse-glimmer-30b-low-budget400")]
+REF_D = ("run 10", "gemma4-26b-a4b")
+PASS_D = [("run 10", "qwen3.8-27b-off-card"), ("run 10", "gemma4-26b-a4b-off-card-schema"),
+          ("run 10", "qwen4-35b-a3b-off-16e-schema"), ("run 10", "qwen3.8-27b"),
+          ("run 10", "nemotron3.5-bolt-off-card-schema"), ("run 10", "inkling2-mini-low"),
+          ("run 10", "qwen4-35b-a3b-greedy-schema"), ("run 10", "qwen4-35b-a3b-low-16e-schema")]
 
 
 def q(xs, a):
@@ -96,6 +104,12 @@ def main():
         lo, hi = interval(rng, data[k])
         d, dlo, dhi = paired(rng, data[k], data[REF])
         out.append(("C", *k, f"{rate[k]:.4f}", f"{lo:.4f}", f"{hi:.4f}", f"{d:+.1f}", f"{dlo:+.1f}", f"{dhi:+.1f}"))
+
+    rng = random.Random(SEED)  # pass D
+    for k in PASS_D:
+        d, dlo, dhi = paired(rng, data[k], data[REF_D])
+        d, dlo, dhi = (round(v, 1) + 0.0 for v in (d, dlo, dhi))  # avoid "-0.0" from float noise
+        out.append(("D-paired", *k, f"{rate[k]:.4f}", "", "", f"{d:+.1f}", f"{dlo:+.1f}", f"{dhi:+.1f}"))
 
     with open(dst, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
